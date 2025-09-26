@@ -1,3 +1,4 @@
+using System.Data.SqlTypes;
 using System.Text.Json.Serialization;
 
 namespace MiWebApi.Models
@@ -8,8 +9,6 @@ namespace MiWebApi.Models
         private string telCadeteria;
         private List<Cadete> cadetes;
         private List<Pedido> pedidos;
-        private string v1;
-        private int v2;
 
         //CONSTRUCTOR
         [JsonConstructor]
@@ -19,12 +18,6 @@ namespace MiWebApi.Models
             telCadeteria = TelefonoCadeteria;
             cadetes = new List<Cadete>();
             pedidos = new List<Pedido>();
-        }
-
-        public Cadeteria(string v1, int v2)
-        {
-            this.v1 = v1;
-            this.v2 = v2;
         }
 
         //PROPIEDADES
@@ -41,6 +34,19 @@ namespace MiWebApi.Models
 
         public void AltaPedido(Pedido nuevoPedido)
         {
+            nuevoPedido.CadeteAsignado = null;
+            Pedido ultimo = null;
+            if (ListaPedidos.Count > 0)
+            {
+                ultimo = ListaPedidos.Last();
+            }
+           
+            int index = 1;
+            if (ultimo is not null)
+            {
+                index = ultimo.Nro + 1;
+            }
+            nuevoPedido.Nro = index;
             ListaPedidos.Add(nuevoPedido);
         }
 
@@ -49,7 +55,7 @@ namespace MiWebApi.Models
             int cant = 0;
             foreach (Pedido pedido in ListaPedidos)
             {
-                if (pedido.CadeteAsignado.Id == id && pedido.EstadoPedido == "Entregado")
+                if (pedido.CadeteAsignado.Id == id && pedido.Estado == 1)
                 {
                     cant++;
                 }
@@ -61,47 +67,51 @@ namespace MiWebApi.Models
             return 500 * CantidadPedidosEntregadosCadete(idCadete);
         }
 
-        // public void AsignarCadeteAPedido(int numPedido, int idCadete)
-        // {
-        //     Cadete cadete = ListaCadetes.Find(c => c.Id == idCadete);
-        //     Pedido pedidoAsignar = ListaPedidos.Find(p => p.Numero == numPedido);
+        public bool AsignarCadeteAPedido(int numPedido, int idCadete)
+        {
+            Cadete cadete = ListaCadetes.Find(c => c.Id == idCadete);
+            Pedido pedidoAsignar = ListaPedidos.Find(p => p.Nro == numPedido);
 
-        //     if (cadete != null && pedidoAsignar != null)
-        //     {
-        //         pedidoAsignar.AsignarCadete(cadete);
-        //     }
-        // }
+            if (cadete != null && pedidoAsignar != null)
+            {
+                pedidoAsignar.AsignarCadete(cadete);
+                return true;
+            }
+            return false;
+        }
 
-        // public void CambiarEstadoPedido(int numPedido, string nuevoEstado)
-        // {
-        //     Pedido pedidoBuscado = ListaPedidos.Find(p => p.Numero == numPedido);
-
-        //     pedidoBuscado?.CambiarEstado(nuevoEstado);
-        // }
+        public bool CambiarEstadoPedido(int numPedido, int nuevoEstado)
+        {
+            Pedido pedidoBuscado = ListaPedidos.Find(p => p.Nro == numPedido);
+            if (pedidoBuscado != null)
+            {
+                pedidoBuscado.CambiarEstado(nuevoEstado);
+                return true;
+            }
+            return false;
+        }
 
         public void EliminarPedido(int idPedido)
         {
-            Pedido pedidoBuscado = ListaPedidos.Find(p => p.Numero == idPedido);
+            Pedido pedidoBuscado = ListaPedidos.Find(p => p.Nro == idPedido);
             if (pedidoBuscado != null)
             {
                 ListaPedidos.Remove(pedidoBuscado);
             }
         }
 
-        // public void ReasignarPedido(int nroPedido, int idNuevoCadete)
-        // {
-        //     Pedido pedidoReasignado = ListaPedidos.Find(p => p.Numero == nroPedido);
-        //     if (pedidoReasignado == null)
-        //     {
-        //         return;
-        //     }
+        public bool ReasignarPedido(int nroPedido, int idNuevoCadete)
+        {
+            Pedido pedidoReasignado = ListaPedidos.Find(p => p.Nro == nroPedido);
+            Cadete nuevoCadete = ListaCadetes.Find(c => c.Id == idNuevoCadete);
 
-        //     Cadete nuevoCadete = ListaCadetes.Find(c => c.Id == idNuevoCadete);
-        //     if (nuevoCadete != null)
-        //     {
-        //         AsignarCadeteAPedido(pedidoReasignado.Numero, idNuevoCadete);
-        //     }
-        // }
+            if (nuevoCadete != null && pedidoReasignado != null)
+            {
+                AsignarCadeteAPedido(pedidoReasignado.Nro, idNuevoCadete);
+                return true;
+            }
+            return false;
+        }
 
         public string MostrarInforme()
         {

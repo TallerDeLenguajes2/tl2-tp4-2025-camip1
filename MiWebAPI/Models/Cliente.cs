@@ -8,20 +8,26 @@ namespace MiWebApi.Models
         private string telefonoCliente;
         private string datosReferenciaDireccion;
 
+        public Cliente()
+        {
+        }
+
         //CONSTRUCTOR
         public Cliente(string nombre, string direccionCliente, string telefono, string referenciaDirec)
         {
-            nombreCliente = nombre;
-            direccion = direccionCliente;
-            telefonoCliente = telefono;
-            datosReferenciaDireccion = referenciaDirec;
+            NombreCliente = nombre;
+            Direccion = direccionCliente;
+            TelefonoCliente = telefono;
+            DatosReferenciaDireccion = referenciaDirec;
         }
 
+        public string NombreCliente { get => nombreCliente; set => nombreCliente = value; }
+        public string Direccion { get => direccion; set => direccion = value; }
+        public string TelefonoCliente { get => telefonoCliente; set => telefonoCliente = value; }
+        public string DatosReferenciaDireccion { get => datosReferenciaDireccion; set => datosReferenciaDireccion = value; }
+
         //PROPIEDADES de solo lectura
-        public string NombreCliente { get => nombreCliente; }
-        public string Direccion { get => direccion; }
-        public string TelefonoCliente { get => telefonoCliente; }
-        public string DatosReferenciaDireccion { get => datosReferenciaDireccion; }
+
     }
 
     

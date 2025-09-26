@@ -5,24 +5,29 @@ namespace MiWebApi.Models
         private int nro;
         private string obs;
         private Cliente cliente;
-        private string estado;
+        private int estado;
         private Cadete cadeteAsignado;
 
-        public Pedido(int nro, string obs, Cliente cliente, string estado)
+        public Pedido(int nro, string obs, Cliente cliente, int estado)
         {
-            this.nro = nro;
-            this.obs = obs;
-            this.cliente = cliente;
-            this.estado = estado;
-            cadeteAsignado = null;
+            this.Nro = nro;
+            this.Obs = obs;
+            this.DatosCliente = cliente;
+            this.Estado = estado;
+            CadeteAsignado = null;
+        }
+
+        public Pedido()
+        {
         }
 
         //PROPIEDADES
-        public int Numero { get => nro; }
-        public string Observacion { get => obs; }
-        public Cliente DatosCliente { get => cliente; }
-        public string EstadoPedido { get => estado; }
-        public Cadete CadeteAsignado { get => cadeteAsignado; }
+
+        public int Nro { get => nro; set => nro = value; }
+        public string Obs { get => obs; set => obs = value; }
+        public Cliente DatosCliente { get => cliente; set => cliente = value; }
+        public int Estado { get => estado; set => estado = value; }
+        public Cadete CadeteAsignado { get => cadeteAsignado; set => cadeteAsignado = value; }
 
         //METODOS
         public string VerDireccionCliente()
@@ -40,15 +45,15 @@ namespace MiWebApi.Models
         // }
 
         //Metodo para cambiar de estado
-        public void CambiarEstado(string nuevoEstado)
+        public void CambiarEstado(int nuevoEstado)
         {
-            estado = nuevoEstado;
+            Estado = nuevoEstado;
         }
 
         //asignar cadete
         public void AsignarCadete(Cadete cadete)
         {
-            cadeteAsignado = cadete;
+            CadeteAsignado = cadete;
         }
     }
 

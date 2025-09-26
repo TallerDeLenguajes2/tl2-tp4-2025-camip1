@@ -7,65 +7,57 @@ namespace MiWebAPI.Controllers;
 [Route("[controller]")]
 public class CadeteriaController : ControllerBase
 {
-    private Cadeteria Micadeteria = new Cadeteria("Cadeteria Y", "3813242423");
+    private static Cadeteria Micadeteria = new Cadeteria("Cadeteria Y", "3813242423");
 
     [HttpGet("Pedidos")]
     public IActionResult GetPedidos() {
-        return Ok(Micadeteria.ListaPedidos);
+        var pedidos = Micadeteria.ListaPedidos;
+        return Ok(pedidos);
     }
 
     [HttpGet("Cadetes")]
     public IActionResult GetCadetes()
     {
-        return Ok(Micadeteria.ListaCadetes);
+        var cadetes = Micadeteria.ListaCadetes;
+        return Ok(cadetes);
     }
+
     // [HttpGet("Informe")]
     // public IActionResult GetInforme()
     // {
-    //     return Ok(Micadeteria.MostrarInforme());
+    //     return Ok(informe);
     // }
 
     [HttpPost("AgregarPedido")]
     public IActionResult AgregarPedido(Pedido pedido)
     {
         Micadeteria.AltaPedido(pedido);
-        return Ok();
+        return Ok(pedido);
     }
 
     [HttpPut("Pedidos/Asignar")]
     public IActionResult AsignarPedido(int idPedido, int idCadete)
     {
-       var pedido = Micadeteria.ListaPedidos.FirstOrDefault(p => p.Numero == idPedido);
-            var cadete = Micadeteria.ListaCadetes.FirstOrDefault(c => c.Id == idCadete);
-
-            if (pedido == null || cadete == null)
-                return NotFound();
-            pedido.AsignarCadete(cadete);
-            return Ok();
+        bool realizado = Micadeteria.AsignarCadeteAPedido(idPedido, idCadete);
+        if(!realizado)
+            return NotFound();
+        return Ok();
     }
 
     [HttpPut("Pedidos/CambiarEstado")]
-    public IActionResult CambiarEstadoPedido(int idPedido, string nuevoEstado)
-    {
-        var pedido = Micadeteria.ListaPedidos.FirstOrDefault(p => p.Numero == idPedido);
-        if (pedido == null)
+    public IActionResult CambiarEstadoPedido(int idPedido,int NuevoEstado){
+        bool realizado = Micadeteria.CambiarEstadoPedido(idPedido, NuevoEstado);
+        if(!realizado)
             return NotFound();
-
-        pedido.CambiarEstado(nuevoEstado);
         return Ok();
     }
 
     [HttpPut("Pedidos/Reasignar")]
     public IActionResult CambiarCadetePedido(int idPedido, int idNuevoCadete)
     {
-        var pedido = Micadeteria.ListaPedidos.FirstOrDefault(p => p.Numero == idPedido);
-        var cadete = Micadeteria.ListaCadetes.FirstOrDefault(c => c.Id == idNuevoCadete);
-
-        if (pedido == null || cadete == null)
+        bool realizado = Micadeteria.ReasignarPedido(idPedido, idNuevoCadete);
+        if(!realizado)
             return NotFound();
-
-        pedido.AsignarCadete(cadete);
         return Ok();
-    }
-    
+    }    
 }
