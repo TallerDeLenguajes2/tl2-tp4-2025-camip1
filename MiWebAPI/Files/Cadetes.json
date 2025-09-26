@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "Nombre": "Juan Pérez",
+    "Direccion": "Calle Falsa 123",
+    "Telefono": "0381-555-0001"
+  },
+  {
+    "Id": 2,
+    "Nombre": "Ana Gómez",
+    "Direccion": "AvenIda Siempre Viva 742",
+    "Telefono": "0381-555-0002"
+  },
+  {
+    "Id": 3,
+    "Nombre": "Carlos López",
+    "Direccion": "Calle Real 456",
+    "Telefono": "0381-555-0003"
+  },
+  {
+    "Id": 4,
+    "Nombre": "Lucía Fernández",
+    "Direccion": "Calle del Sol 789",
+    "Telefono": "0381-555-0004"
+  },
+  {
+    "Id": 5,
+    "Nombre": "Martín Díaz",
+    "Direccion": "AvenIda Libertad 321",
+    "Telefono": "0381-555-0005"
+  }
+]
