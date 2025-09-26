@@ -47,6 +47,11 @@ namespace MiWebApi.Models
                 index = ultimo.Nro + 1;
             }
             nuevoPedido.Nro = index;
+
+            //Otra forma
+            //var newId = ListaPedidos.Max(a => a.Nro) + 1;
+            //nuevoPedido.Nro = newId;
+
             ListaPedidos.Add(nuevoPedido);
         }
 
@@ -113,7 +118,7 @@ namespace MiWebApi.Models
             return false;
         }
 
-        public string MostrarInforme()
+        public string GenerarInforme()
         {
             int totalPedidosEntregados = 0;
             float totalMonto = 0;
@@ -124,7 +129,6 @@ namespace MiWebApi.Models
                 float monto = JornalACobrar(cadete.Id);
                 totalPedidosEntregados += cant;
                 totalMonto += monto;
-
             }
             float promedioEntregados;
 
