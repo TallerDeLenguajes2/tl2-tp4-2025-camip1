@@ -27,6 +27,22 @@ namespace MiWebApi.Models
         }
 
         //METODOS
+
+        public void AgregarListaCadetes(List<Cadete> cadetes)
+        {
+            if (cadetes != null)
+            {
+                ListaCadetes = cadetes;
+            }
+        }
+
+        public void AgregarListaPedidos(List<Pedido> pedidos)
+        {
+            if (pedidos != null)
+            {
+                ListaPedidos = pedidos;
+            }
+        }
         public string MostrarDatosCadeteria()
         {
             return $"Datos Cadeteria:\nNombre: {NombreCadeteria} - Telefono: {TelefonoCadeteria}";

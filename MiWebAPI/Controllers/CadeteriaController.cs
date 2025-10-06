@@ -7,14 +7,21 @@ namespace MiWebAPI.Controllers;
 [Route("[controller]")]
 public class CadeteriaController : ControllerBase
 {
-    private static Cadeteria Micadeteria;
+    private Cadeteria Micadeteria; //Cadeteria ya no es clase estática
+    private AccesoADatosCadeteria ADCadeteria;
+    private AccesoADatosCadetes ADCadetes;
+    private AccesoADatosPedidos ADPedidos;
     public CadeteriaController()
     {
-        if (Micadeteria == null)
-        {
-            Micadeteria = AccesoADatosJSON.CargarCadeteria();            
-        }
+        ADCadeteria= new AccesoADatosCadeteria();
+        ADCadetes= new AccesoADatosCadetes();
+        ADPedidos= new AccesoADatosPedidos();
+        
+        Micadeteria = ADCadeteria.Obtener();
+        Micadeteria.AgregarListaCadetes(ADCadetes.Obtener());
+        Micadeteria.AgregarListaPedidos(ADPedidos.Obtener());
     }
+    //A partir de aquí van todos los Action Methods (Get, Post, etc.)
 
     [HttpGet("Pedidos")]
     public IActionResult GetPedidos()
@@ -37,13 +44,23 @@ public class CadeteriaController : ControllerBase
         return Ok(informe);
     }
 
+[HttpPost("DarAltaPedido")]
+//  public ActionResult<string> DarAltaPedido(pedido nuevoPedido)
+//  {
+//  cadeteria.DarAltaPedido(nuevoPedido);
+//  ADPedidos.Guardar(cadeteria.ListaPedidos())
+//  return Created("Pedido dado de alta exitosamente");
+//  }
+
     [HttpPost("AgregarPedido")]
-    public IActionResult AgregarPedido(Pedido pedido)
+    public ActionResult<string> AgregarPedido(Pedido pedido)
     {
         if (isPedidoInvalido(pedido))
             return BadRequest("El nombre del cliente y la direccion no puede ser vacio o nulo");
         Micadeteria.AltaPedido(pedido);
-        return Ok(pedido);
+        ADPedidos.Guardar(Micadeteria.ListaPedidos); //guardo cambios
+        // Devolver 201 Created con la URI del nuevo pedido y un mensaje
+        return Created($"Pedidos/{pedido.Nro}", "Pedido dado de alta exitosamente");
     }
 
     [HttpPut("Pedidos/Asignar")]
@@ -52,6 +69,7 @@ public class CadeteriaController : ControllerBase
         bool realizado = Micadeteria.AsignarCadeteAPedido(idPedido, idCadete);
         if (!realizado)
             return NotFound();
+        ADPedidos.Guardar(Micadeteria.ListaPedidos); //guardo cambios
         return Ok();
     }
 
@@ -61,6 +79,7 @@ public class CadeteriaController : ControllerBase
         bool realizado = Micadeteria.CambiarEstadoPedido(idPedido, NuevoEstado);
         if (!realizado)
             return NotFound();
+        ADPedidos.Guardar(Micadeteria.ListaPedidos);  //guardo cambios
         return Ok();
     }
 
@@ -70,6 +89,7 @@ public class CadeteriaController : ControllerBase
         bool realizado = Micadeteria.ReasignarPedido(idPedido, idNuevoCadete);
         if (!realizado)
             return NotFound();
+        ADPedidos.Guardar(Micadeteria.ListaPedidos);  //guardo cambios
         return Ok();
     }
     
