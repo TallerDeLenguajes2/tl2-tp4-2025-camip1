@@ -44,14 +44,6 @@ public class CadeteriaController : ControllerBase
         return Ok(informe);
     }
 
-[HttpPost("DarAltaPedido")]
-//  public ActionResult<string> DarAltaPedido(pedido nuevoPedido)
-//  {
-//  cadeteria.DarAltaPedido(nuevoPedido);
-//  ADPedidos.Guardar(cadeteria.ListaPedidos())
-//  return Created("Pedido dado de alta exitosamente");
-//  }
-
     [HttpPost("AgregarPedido")]
     public ActionResult<string> AgregarPedido(Pedido pedido)
     {
@@ -70,7 +62,7 @@ public class CadeteriaController : ControllerBase
         if (!realizado)
             return NotFound();
         ADPedidos.Guardar(Micadeteria.ListaPedidos); //guardo cambios
-        return Ok();
+        return Ok($"El pedido {idPedido} fue asignado correctamente al cadete {idCadete}");
     }
 
     [HttpPut("Pedidos/CambiarEstado")]
@@ -80,7 +72,7 @@ public class CadeteriaController : ControllerBase
         if (!realizado)
             return NotFound();
         ADPedidos.Guardar(Micadeteria.ListaPedidos);  //guardo cambios
-        return Ok();
+        return Ok($"El estado del pedido {idPedido} se cambio correctamente");
     }
 
     [HttpPut("Pedidos/Reasignar")]
@@ -90,7 +82,7 @@ public class CadeteriaController : ControllerBase
         if (!realizado)
             return NotFound();
         ADPedidos.Guardar(Micadeteria.ListaPedidos);  //guardo cambios
-        return Ok();
+        return Ok($"El pedido {idPedido} fue reasignado correctamente");
     }
     
     public static bool isPedidoInvalido(Pedido pedido)

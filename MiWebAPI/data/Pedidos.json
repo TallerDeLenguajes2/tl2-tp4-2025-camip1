@@ -1,24 +1,41 @@
 [
   {
     "Nro": 1,
-    "Obs": "Entrega rápida",
+    "Obs": "Entrega r\u00E1pida",
     "DatosCliente": {
-      "NombreCliente": "Ana Pérez",
+      "NombreCliente": "Ana P\u00E9rez",
       "TelefonoCliente": "1122334455",
       "Direccion": "Calle Falsa 123",
       "DatosReferenciaDireccion": "Frente a la plaza"
+    },
+    "Estado": 1,
+    "CadeteAsignado": {
+      "Id": 2,
+      "Nombre": "Ana G\u00F3mez",
+      "Direccion": "AvenIda Siempre Viva 742",
+      "Telefono": "0381-555-0002"
+    }
+  },
+  {
+    "Nro": 2,
+    "Obs": "Dejar en recepci\u00F3n",
+    "DatosCliente": {
+      "NombreCliente": "Luis G\u00F3mez",
+      "TelefonoCliente": "5566778899",
+      "Direccion": "Avenida Siempre Viva 742",
+      "DatosReferenciaDireccion": "Edificio amarillo"
     },
     "Estado": 0,
     "CadeteAsignado": null
   },
   {
-    "Nro": 2,
-    "Obs": "Dejar en recepción",
+    "Nro": 3,
+    "Obs": "Entrega urgente",
     "DatosCliente": {
-      "NombreCliente": "Luis Gómez",
-      "TelefonoCliente": "5566778899",
-      "Direccion": "Avenida Siempre Viva 742",
-      "DatosReferenciaDireccion": "Edificio amarillo"
+      "NombreCliente": "Juan Robles",
+      "TelefonoCliente": "3816473964",
+      "Direccion": "Avenida Alem 742",
+      "DatosReferenciaDireccion": "Casa rosada con rejas negras"
     },
     "Estado": 0,
     "CadeteAsignado": null
