@@ -5,26 +5,26 @@ namespace MiWebApi.Models
 {
     public class Cadeteria
     {
-        private string nombreCadeteria;
-        private string telCadeteria;
-        private List<Cadete> cadetes;
-        private List<Pedido> pedidos;
+        public string NombreCadeteria { get; set; }
+        public string TelefonoCadeteria { get; set; }
+        public List<Cadete> ListaCadetes { get; set; } = new();
+        public List<Pedido> ListaPedidos { get; set; } = new();
 
-        //CONSTRUCTOR
-        [JsonConstructor]
-        public Cadeteria(string NombreCadeteria, string TelefonoCadeteria)
+        public Cadeteria() // constructor por defecto
         {
-            nombreCadeteria = NombreCadeteria;
-            telCadeteria = TelefonoCadeteria;
-            cadetes = new List<Cadete>();
-            pedidos = new List<Pedido>();
+            NombreCadeteria = "MiCadeteria";
+            TelefonoCadeteria = "0000-0000";
+            ListaCadetes = new List<Cadete>();
+            ListaPedidos = new List<Pedido>();
         }
 
-        //PROPIEDADES
-        public string NombreCadeteria { get => nombreCadeteria; }
-        public string TelefonoCadeteria { get => telCadeteria; }
-        public List<Cadete> ListaCadetes { get => cadetes; }
-        public List<Pedido> ListaPedidos { get => pedidos; }
+        public Cadeteria(string nombreCadeteria, string telefonoCadeteria) // constructor con parámetros
+        {
+            NombreCadeteria = nombreCadeteria;
+            TelefonoCadeteria = telefonoCadeteria;
+            ListaCadetes = new List<Cadete>();
+            ListaPedidos = new List<Pedido>();
+        }
 
         //METODOS
         public string MostrarDatosCadeteria()
@@ -35,22 +35,22 @@ namespace MiWebApi.Models
         public void AltaPedido(Pedido nuevoPedido)
         {
             nuevoPedido.CadeteAsignado = null;
-            Pedido ultimo = null;
-            if (ListaPedidos.Count > 0)
-            {
-                ultimo = ListaPedidos.Last();
-            }
-           
-            int index = 1;
-            if (ultimo is not null)
-            {
-                index = ultimo.Nro + 1;
-            }
-            nuevoPedido.Nro = index;
+            // Pedido ultimo = null;
+            // if (ListaPedidos.Count > 0)
+            // {
+            //     ultimo = ListaPedidos.Last();
+            // }
+
+            // int index = 1;
+            // if (ultimo is not null)
+            // {
+            //     index = ultimo.Nro + 1;
+            // }
+            // nuevoPedido.Nro = index;
 
             //Otra forma
-            //var newId = ListaPedidos.Max(a => a.Nro) + 1;
-            //nuevoPedido.Nro = newId;
+            var newId = ListaPedidos.Max(a => a.Nro) + 1;
+            nuevoPedido.Nro = newId;
 
             ListaPedidos.Add(nuevoPedido);
         }
@@ -60,13 +60,15 @@ namespace MiWebApi.Models
             int cant = 0;
             foreach (Pedido pedido in ListaPedidos)
             {
-                if (pedido.CadeteAsignado.Id == id && pedido.Estado == 1)
+                // Revisar que haya un cadete asignado
+                if (pedido.CadeteAsignado != null && pedido.CadeteAsignado.Id == id && pedido.Estado == 1)
                 {
                     cant++;
                 }
             }
             return cant;
         }
+        
         public float JornalACobrar(int idCadete)
         {
             return 500 * CantidadPedidosEntregadosCadete(idCadete);
@@ -117,8 +119,7 @@ namespace MiWebApi.Models
             }
             return false;
         }
-
-        public string GenerarInforme()
+        public Informe GenerarInforme()
         {
             int totalPedidosEntregados = 0;
             float totalMonto = 0;
@@ -130,14 +131,15 @@ namespace MiWebApi.Models
                 totalPedidosEntregados += cant;
                 totalMonto += monto;
             }
-            float promedioEntregados;
+            int promedioEntregados;
 
             if (ListaCadetes.Count != 0)
                 promedioEntregados = totalPedidosEntregados / ListaCadetes.Count;
             else
                 promedioEntregados = 0;
-                
-            return $"\n--- INFORME DE FIN DE JORNADA ---\nTotal envíos: {totalPedidosEntregados}, Total ganado: ${totalMonto}\nPromedio de envíos por cadete: {promedioEntregados}";            
+
+            Informe informe = new Informe(totalPedidosEntregados, totalMonto, promedioEntregados);
+            return informe;           
         }
     }
 }

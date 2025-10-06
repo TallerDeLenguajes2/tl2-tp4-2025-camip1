@@ -7,7 +7,14 @@ namespace MiWebAPI.Controllers;
 [Route("[controller]")]
 public class CadeteriaController : ControllerBase
 {
-    private static Cadeteria Micadeteria = new Cadeteria("Cadeteria Y", "3813242423");
+    private static Cadeteria Micadeteria;
+    public CadeteriaController()
+    {
+        if (Micadeteria == null)
+        {
+            Micadeteria = AccesoADatosJSON.CargarCadeteria();            
+        }
+    }
 
     [HttpGet("Pedidos")]
     public IActionResult GetPedidos()
@@ -23,11 +30,12 @@ public class CadeteriaController : ControllerBase
         return Ok(cadetes);
     }
 
-    // [HttpGet("Informe")]
-    // public IActionResult GetInforme()
-    // {
-    //     return Ok(informe);
-    // }
+    [HttpGet("Informe")]
+    public IActionResult GetInforme()
+    {
+        Informe informe = Micadeteria.GenerarInforme();
+        return Ok(informe);
+    }
 
     [HttpPost("AgregarPedido")]
     public IActionResult AgregarPedido(Pedido pedido)
@@ -64,13 +72,16 @@ public class CadeteriaController : ControllerBase
             return NotFound();
         return Ok();
     }
+    
+    public static bool isPedidoInvalido(Pedido pedido)
+    {
+        if (pedido == null || pedido.DatosCliente == null)
+            return true;
 
-    public static bool isPedidoInvalido(Pedido pedido) {
         string nomCliente = pedido.DatosCliente.NombreCliente;
         string dirCliente = pedido.DatosCliente.Direccion;
-        if (string.IsNullOrEmpty(nomCliente) && string.IsNullOrEmpty(dirCliente))
-            return true;
-        return false;
+
+        return string.IsNullOrEmpty(nomCliente) || string.IsNullOrEmpty(dirCliente);
     }
 }
 
